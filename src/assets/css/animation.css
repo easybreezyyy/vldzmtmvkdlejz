@@ -1,0 +1,64 @@
+/* Icon expand overlay */
+@keyframes mac-overlay-in {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+@keyframes mac-overlay-out {
+  from {
+    opacity: 1;
+  }
+  to {
+    opacity: 0;
+  }
+}
+@keyframes mac-content-in {
+  from {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+  to {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+@keyframes mac-content-out {
+  from {
+    opacity: 1;
+    transform: scale(1);
+  }
+  to {
+    opacity: 0;
+    transform: scale(0.7);
+  }
+}
+
+.icon-expand-overlay {
+  position: fixed;
+  inset: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(8px);
+  -webkit-backdrop-filter: blur(8px);
+  z-index: 400;
+  cursor: pointer;
+  animation: mac-overlay-in 0.22s ease forwards;
+}
+
+.icon-expand-overlay.closing {
+  animation: mac-overlay-out 0.2s ease forwards;
+}
+
+.icon-expand-content {
+  animation: mac-content-in 0.22s cubic-bezier(0.2, 0, 0, 1) forwards;
+  cursor: default;
+}
+
+.icon-expand-overlay.closing .icon-expand-content {
+  animation: mac-content-out 0.18s cubic-bezier(0.4, 0, 1, 1) forwards;
+}
